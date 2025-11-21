@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #c7c5d8, #e3d5e6, #d4c7dd, #b8b4c9);
+        background-size: 400% 400%;
+        animation: gradientBG 12s ease infinite;
+        text-align: center;
+        padding: 40px 10px;
+        color: #2c2c35;
+        overflow-x: hidden;
+        margin: 0;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        background: rgba(140, 92, 145, 0.6);
+        height: 20px;
+        width: 20px;
+        transform: rotate(45deg);
+        animation: floatUp 6s linear infinite;
+        opacity: 0.5;
+        z-index: 2;
+    }
+    .heart:before, .heart:after {
+        content: '';
+        background: rgba(140, 92, 145, 0.6);
+        height: 20px;
+        width: 20px;
+        position: absolute;
+        border-radius: 50%;
+    }
+    .heart:before { top: -10px; left: 0; }
+    .heart:after { left: -10px; top: 0; }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(45deg); opacity: 0.6; }
+        100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+    }
+
+    /* NAME */
+    .romantic-name {
+        font-size: 8vw;
+        max-width: 90%;
+        margin: auto;
+        font-weight: 900;
+        background: linear-gradient(45deg, #6b5476, #8a7296, #7b6788);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: glow 2.5s ease-in-out infinite alternate;
+        margin-bottom: 10px;
+        padding: 10px 20px;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 6px #8d7a9b; }
+        to { text-shadow: 0 0 14px #bba7c5; }
+    }
+
+    .romantic-sub {
+        font-size: 22px;
+        color: #4a4451;
+        margin-top: 10px;
+        font-weight: 600;
+    }
+
+    .below-text {
+        margin-top: 25px;
+        font-size: 18px;
+        line-height: 1.5;
+        color: #4a4451;
+        font-weight: 500;
+        padding: 0 12px;
+        animation: fadeIn 3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* POPUP */
+    #popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 80%;
+        max-width: 380px;
+        padding: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotateX(90deg);
+        transform-origin: top;
+        background: white;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(120, 100, 130, 0.6);
+        opacity: 0;
+        z-index: 50;
+        transition: 0.5s ease-in-out;
+    }
+
+    #popup.show {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+        animation: shake 0.4s ease-in-out, glowPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes glowPulse {
+        0% { box-shadow: 0 0 10px rgba(120, 100, 130, 0.5); }
+        50% { box-shadow: 0 0 25px rgba(150, 130, 160, 0.9); }
+        100% { box-shadow: 0 0 10px rgba(120, 100, 130, 0.5); }
+    }
+
+    @keyframes shake {
+        0% { transform: translate(-50%, -50%) scale(1) translateX(0); }
+        25% { transform: translate(-50%, -50%) scale(1) translateX(-4px); }
+        50% { transform: translate(-50%, -50%) scale(1) translateX(4px); }
+        75% { transform: translate(-50%, -50%) scale(1) translateX(-4px); }
+        100% { transform: translate(-50%, -50%) scale(1) translateX(0); }
+    }
+
+    #popup h2 {
+        color: #6b5476;
+        font-size: 28px;
+        margin-bottom: 10px;
+        padding: 20px;
+        font-weight: 700;
+    }
+
+    #popup button {
+        margin-bottom: 20px;
+        padding: 12px 26px;
+        font-size: 18px;
+        cursor: pointer;
+        background: #7b6788;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    button.main-btn {
+        margin-top: 40px;
+        padding: 14px 30px;
+        font-size: 20px;
+        cursor: pointer;
+        border: none;
+        border-radius: 12px;
+        background: white;
+        color: #6b5476;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+
+    button.main-btn:hover { transform: scale(1.08); }
+
+</style>
+</head>
+
+<body>
+
+<script>
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+</script>
+
+<audio id="bgMusic" src="audio.mp3" autoplay loop playsinline></audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const audio = document.getElementById("bgMusic");
+    audio.volume = 1.0;
+    audio.play().catch(()=>{});
+    setTimeout(()=>audio.play(),300);
+    document.body.addEventListener("click", ()=>audio.play(), {once:true});
+
+    setTimeout(()=>document.getElementById("popup").classList.add("show"),1500);
+});
+</script>
+
+<div id="popup">
+    <h2>FORGIVE ME .. PLEASE ..</h2>
+    <button onclick="document.getElementById('popup').classList.remove('show')">Close</button>
+</div>
+
+<div class="romantic-name">
+    FAITH ABEKE OLUWASEUN AKINMOLADUN
+</div>
+
+<div class="romantic-sub">Can we continue</div>
+
+<div class="below-text">
+    I couldn’t listen to the answer so maybe you’d screen record and send it to me.. plss
+</div>
+
+<button class="main-btn" onclick="location.href='page2.html'">Continue</button>
+
+</body>
+</html>
